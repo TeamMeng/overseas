@@ -1,51 +1,24 @@
-# ---- CMake / 构建产物 ----
+# 构建产物
 build/
 cmake-build-*/
-out/
-install/
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 CTestTestfile.cmake
-CTestTestfile.cmake.*
-Makefile
 compile_commands.json
-DartConfiguration.tcl
-Testing/
-install_manifest.txt
+install/
 
-# ---- C/C++ 目标文件与库 ----
+# 编译中间物 / 目标文件
 *.o
-*.obj
-*.lo
 *.a
-*.lib
 *.so
-*.so.*
 *.dylib
 *.dll
 *.exe
-*.out
 *.dSYM/
-*.gcda
-*.gcno
-*.gcov
-*.profraw
-*.profdata
 
-# ---- 编辑器 / IDE ----
+# IDE / 系统
 .idea/
-.cache/
-*.swp
-*~
 .clangd/
-
-# ---- 系统 ----
+*.swp
 .DS_Store
-Thumbs.db
-
-# ---- 依赖 / 临时 ----
-vcpkg_installed/
-.cpm_cache/
-conan/
-*.log
