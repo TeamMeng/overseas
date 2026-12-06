@@ -34,7 +34,6 @@ install_manifest.txt
 *.profdata
 
 # ---- 编辑器 / IDE ----
-.vscode/
 .idea/
 .cache/
 *.swp
