@@ -1,0 +1,30 @@
+file(GLOB_RECURSE OVERSEAS_SOURCES CONFIGURE_DEPENDS *.cpp *.cc *.c)
+file(GLOB_RECURSE OVERSEAS_HEADERS CONFIGURE_DEPENDS *.h *.hpp)
+
+add_library(overseas STATIC ${OVERSEAS_SOURCES} ${OVERSEAS_HEADERS})
+
+target_include_directories(overseas
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    PRIVATE
+      ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(overseas PUBLIC overseas_option)
+
+target_compile_options(overseas PRIVATE
+  $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:
+    -Werror
+  >
+)
+install(TARGETS overseas
+  EXPORT overseasTargets
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
