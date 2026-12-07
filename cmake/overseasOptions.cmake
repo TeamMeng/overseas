@@ -34,7 +34,7 @@ target_compile_options(overseas_option INTERFACE
 )
 
 target_compile_options(overseas_option INTERFACE
-  $<$<CONFIG:Release>:-DENEBUG>
+  $<$<CONFIG:Release>:-DNDEBUG>
   $<$<CONFIG:Release>:-O2>
   $<$<CONFIG:Release>:-fno-omit-frame-pointer>
 
@@ -49,7 +49,7 @@ if(ENABLE_COVERAGE)
   target_compile_options(overseas_option INTERFACE
     $<$<CONFIG:Debug>:-coverage>
   )
-  target_link_options(overseas_options INTERFACE
+  target_link_options(overseas_option INTERFACE
     $<$<CONFIG:Debug>:-coverage>
   )
 endif()
