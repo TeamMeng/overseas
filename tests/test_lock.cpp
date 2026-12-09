@@ -1,5 +1,4 @@
 #include <atomic>
-#include <charconv>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -9,9 +8,7 @@
 #include <iostream>
 #include <latch>
 #include <mutex>
-#include <numeric>
 #include <shared_mutex>
-#include <stdexcept>
 #include <string_view>
 #include <thread>
 #include <vector>
@@ -24,8 +21,8 @@ std::atomic<uint64_t> g_atomicCounter{0};
 std::mutex g_mutex;
 std::shared_mutex g_sharedMutex;
 
-uint64_t OperationForThread(std::size_t thread_index,
-                            std::size_t thread_count) {
+uint64_t OperationsForThread(std::size_t thread_index,
+                             std::size_t thread_count) {
   const uint64_t base = g_target / thread_count;
   const uint64_t remainder = g_target % thread_count;
   return base + (thread_index < remainder ? 1 : 0);
@@ -45,7 +42,7 @@ std::chrono::nanoseconds BenchmarkThreads(std::size_t thread_count,
     threads.emplace_back([&, thread_index]() {
       ready.count_down();
       start_gate.wait();
-      operation(thread_index, OperationForThread(thread_index, thread_count));
+      operation(thread_index, OperationsForThread(thread_index, thread_count));
       finished.count_down();
     });
   }
