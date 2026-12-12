@@ -15,7 +15,10 @@ foreach(TEST_SOURCE IN LISTS OVERSEAS_TEST_SOURCES)
   get_filename_component(TEST_NAME "${TEST_SOURCE}" NAME_WLE)
 
   if(TARGET "${TEST_NAME}")
-    message(FATAL_ERROR "Cannot create test target '${TEST_NAME}': a target with that name already exists")
+    message(FATAL_ERROR
+      "Cannot create test target '${TEST_NAME}': "
+      "a target with that name already exists"
+    )
   endif()
 
   add_executable("${TEST_NAME}" "${TEST_SOURCE}")
@@ -28,9 +31,12 @@ foreach(TEST_SOURCE IN LISTS OVERSEAS_TEST_SOURCES)
   foreach(CONFIG IN LISTS CMAKE_CONFIGURATION_TYPES)
     string(TOUPPER "${CONFIG}" CONFIG_UPPER)
     set_target_properties("${TEST_NAME}" PROPERTIES
-      "RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER}" "${OVERSEAS_TEST_OUTPUT_DIRECTORY}"
+      "RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER}"
+        "${OVERSEAS_TEST_OUTPUT_DIRECTORY}"
     )
   endforeach()
 
   add_test(NAME "${TEST_NAME}" COMMAND "${TEST_NAME}")
 endforeach()
+
+add_subdirectory(inner_tests)

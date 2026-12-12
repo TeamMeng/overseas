@@ -58,8 +58,8 @@ private:
   InlineBuffer<INLINE_CAPACITY> &m_buffer;
 
 public:
-  // explicit SmallStreamBuffer(InlineBuffer<INLINE_CAPACITY> &buffer) noexcept
-  // {}
+  explicit SmallStreamBuffer(InlineBuffer<INLINE_CAPACITY> &buffer) noexcept
+      : m_buffer(buffer) {}
 
 protected:
   std::streamsize xsputn(const char *data, std::streamsize size) override {
