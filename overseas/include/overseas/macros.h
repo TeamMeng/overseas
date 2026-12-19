@@ -3,6 +3,7 @@
 
 #include <cassert>
 #include <cstdint>
+#include <iostream> // IWYU pragma: keep
 
 #define OVERSEAS_ASSERT_FAIL(expr_str)                                         \
   do {                                                                         \
