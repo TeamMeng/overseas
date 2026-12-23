@@ -19,13 +19,12 @@ public:
   public:
     virtual ~FormatItem() = default;
     virtual void format(const LogRecordView &record,
-                        FormattedRecordBuffer &output) const noexcept = 0;
+                        FormattedRecordBuffer &output) const = 0;
   };
 
   explicit Formatter(std::string_view pattern);
 
-  void format(const LogRecordView &record,
-              FormattedRecordBuffer &output) const noexcept;
+  void format(const LogRecordView &record, FormattedRecordBuffer &output) const;
 
   [[nodiscard]] const std::string &getPattern() const noexcept {
     return m_pattern;
@@ -35,9 +34,9 @@ private:
   std::string m_pattern = "";
   std::vector<std::unique_ptr<FormatItem>> m_items;
 
-  int parse() noexcept;
+  int parse();
 
-  void addLiteral(std::string &literal) noexcept;
+  void addLiteral(std::string &literal);
 };
 } // namespace overseas::detail
 

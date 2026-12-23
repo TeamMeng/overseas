@@ -2,7 +2,6 @@
 #define OVERSEAS_SRC_LOGGER_LOG_RECORD_H
 
 #include <chrono>
-#include <source_location>
 #include <string_view>
 
 #include <overseas/log_level.h>
@@ -19,8 +18,7 @@ struct LogRecordView {
   u64 m_fiberId = 0;
   std::string_view m_threadName = "";
   std::string_view m_fileName = "";
-  std::string_view m_functionName = "";
-  std::source_location m_location;
+  u32 m_line = 0;
 };
 } // namespace overseas::detail
 
