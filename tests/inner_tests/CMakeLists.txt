@@ -13,6 +13,7 @@ foreach(INNER_TEST_NAME IN ITEMS test_log_buffer test_log_formatter)
       "${OVERSEAS_TEST_OUTPUT_DIRECTORY}"
     )
   endforeach()
-
-  add_test(NAME "${INNER_TEST_NAME}" COMMAND "${INNER_TEST_NAME}")
 endforeach()
+
+add_test(NAME test_log_buffer COMMAND test_log_buffer ${OVERSEAS_BENCHMARK_COUNT})
+add_test(NAME test_log_formatter COMMAND test_log_formatter)

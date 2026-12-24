@@ -10,6 +10,7 @@ set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
 
 set(OVERSEAS_TEST_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin/tests")
+set(OVERSEAS_BENCHMARK_COUNT 10000)
 
 foreach(TEST_SOURCE IN LISTS OVERSEAS_TEST_SOURCES)
   get_filename_component(TEST_NAME "${TEST_SOURCE}" NAME_WLE)
@@ -36,7 +37,11 @@ foreach(TEST_SOURCE IN LISTS OVERSEAS_TEST_SOURCES)
     )
   endforeach()
 
-  add_test(NAME "${TEST_NAME}" COMMAND "${TEST_NAME}")
+  if(TEST_NAME STREQUAL "test_lock" OR TEST_NAME STREQUAL "test_mutex")
+    add_test(NAME "${TEST_NAME}" COMMAND "${TEST_NAME}" ${OVERSEAS_BENCHMARK_COUNT})
+  else()
+    add_test(NAME "${TEST_NAME}" COMMAND "${TEST_NAME}")
+  endif()
 endforeach()
 
 add_subdirectory(inner_tests)
