@@ -119,8 +119,10 @@ public:
     static thread_local char cached_date_time[64] = {'\0'};
     static thread_local std::size_t cached_size = 0;
 
+    const auto second =
+        std::chrono::floor<std::chrono::seconds>(record.m_timestamp);
     const std::time_t current_second =
-        std::chrono::system_clock::to_time_t(record.m_timestamp);
+        std::chrono::system_clock::to_time_t(second);
     if (current_second != last_second || last_format != m_format) {
       std::tm buffer{};
 #if defined(_WIN32)
@@ -151,17 +153,14 @@ class MicrosecondsFormatItem final : public Formatter::FormatItem {
 public:
   void format(const LogRecordView &record,
               FormattedRecordBuffer &output) const noexcept override {
-    const auto total_microseconds =
-        std::chrono::duration_cast<std::chrono::microseconds>(
-            record.m_timestamp.time_since_epoch())
-            .count();
-
-    u64 microseconds = total_microseconds % 1000000;
-    if (microseconds < 0) {
-      microseconds += 1000000;
+    using namespace std::chrono;
+    auto fraction = record.m_timestamp.time_since_epoch() % seconds{1};
+    if (fraction < seconds::zero()) {
+      fraction += seconds{1};
     }
     std::array<char, MICROSECONDS_WIDTH> digits{};
-    auto remaining = static_cast<u32>(microseconds);
+    auto remaining =
+        static_cast<u32>(duration_cast<microseconds>(fraction).count());
     for (std::size_t index = digits.size(); index-- > 0;) {
       digits[index] = static_cast<char>('0' + remaining % 10);
       remaining /= 10;
